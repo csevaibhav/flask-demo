@@ -1,12 +1,14 @@
 import os
+import socket
 from flask import Flask
 
 app = Flask(__name__)
 
 
 @app.route("/")
-def hi():
-    return "Hello from OpenShift, Vaibhav!"
+def home():
+    host = socket.gethostname()
+    return f"Hello from OpenShift, Vaibhav! Pod: {host}"
 
 
 if __name__ == "__main__":
